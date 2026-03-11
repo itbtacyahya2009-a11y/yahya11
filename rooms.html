@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الغرف والخدمات | Loving Homes</title>
+  <style>
+    :root {
+      --brand: #2b6cb0;
+      --brand-2: #1d4ed8;
+      --accent: #ed8936;
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      --radius: 1.1rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      padding: 2.5rem 1rem 2.5rem;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 20%, rgba(255, 255, 255, 0.35), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      display: inline-block;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      transition: background 200ms ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    section h2 {
+      margin-bottom: 1.5rem;
+      font-size: 1.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.16);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 999px;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.6rem;
+      box-shadow: 0 12px 26px rgba(43, 108, 176, 0.35);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: white;
+      color: var(--brand);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+    }
+
+    footer {
+      background: #1a202c;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    @media (max-width: 980px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <span aria-label="شعار Loving Homes" role="img">
+          <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="58" fill="#ffffff" stroke="#ed8936" stroke-width="10" />
+            <path d="M78 50c0 8.836-7.164 16-16 16s-16-7.164-16-16 7.164-16 16-16 16 7.164 16 16Z" fill="#2b6cb0"/>
+            <path d="M44 44c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8Z" fill="#2b6cb0"/>
+            <path d="M88 44c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8Z" fill="#2b6cb0"/>
+            <path d="M60 70c-10 0-20 5.5-24 14-3.5 7.5-1.5 14 5 14h38c6.5 0 8.5-6.5 5-14-4-8.5-14-14-24-14Z" fill="#2b6cb0"/>
+          </svg>
+        </span>
+        <div>
+          <div>LOVING HOMES</div>
+          <div style="font-size: 0.85rem; opacity: 0.8;">فندق الكلاب</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="features.html">مميزاتنا</a>
+        <a href="rooms.html">الغرف</a>
+        <a href="testimonials.html">آراء العملاء</a>
+        <a href="booking.html" class="btn btn-secondary">احجز الآن</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>الغرف والخدمات</h1>
+      <p>تعرف على غرف الراحة المتنوعة وصالة اللعب والخدمات التي نقدمها لكل كلب يزورنا.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>الغرف</h2>
+      <p style="max-width: 760px; margin: 0 auto 1.8rem; color: var(--muted);">
+        نحرص على توفير غرف مرنة تناسب جميع الاحتياجات (الراحة، الطاقة، أو الهدوء)، مع اهتمام كبير بالتفاصيل الصغيرة التي تصنع الفرق.
+      </p>
+      <div class="grid grid-2">
+        <div class="card">
+          <img src="img/photo-1574158622682-e40e69881006.avif" alt="غرفة راحة للكلاب" style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.9rem; margin-bottom: 1rem;" />
+          <h3>غرفة راحة خاصة</h3>
+          <p>مساحة فردية مجهزة بفراش فخم ومكيف هواء مناسب، لتوفير جو هادئ ودافئ في أي وقت من اليوم.</p>
+          <ul>
+            <li>جهاز مراقبة (كاميرا) متاحة للمالكين عند الطلب.</li>
+            <li>تشطيب مقاوم للحساسية مع تنظيف يومي ومعقم.</li>
+            <li>إضاءة ليلية خفيفة وتصميم يمنع الضوضاء.</li>
+          </ul>
+          <p>هذا الخيار مثالي للكلاب التي تفضل البقاء في منطقة مريحة بعيدًا عن ضجة اللعب.</p>
+        </div>
+        <div class="card">
+          <img src="img/photo-1525253086316-d0c936c814f8.avif" alt="صالة لعب للكلاب" style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.9rem; margin-bottom: 1rem;" />
+          <h3>صالة لعب واسعة</h3>
+          <p>ساحة داخلية وخارجية مترابطة، مصممة لتشجيع اللعب الاجتماعي مع المراقبة الكاملة من فريقنا.
+          </p>
+          <ul>
+            <li>مسارات ركض آمنة ومظللة لتحفيز الحركة دون إجهاد.</li>
+            <li>ألعاب متنوعة (موانع، كرات، حبال) لتلبية جميع الأذواق.</li>
+            <li>فترات لعب منظمة وفقًا للقدرة والطاقة، لتجنب الإجهاد.
+            </li>
+          </ul>
+          <p>نقسم المجموعات حسب الحجم والمزاج لضمان تجربة ممتعة وآمنة لكلابنا الضيوف.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <div style="text-align: center; margin-top: 2.5rem;">
+      <a class="btn" href="booking.html">احجز الآن</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Loving Homes. جميع الحقوق محفوظة.</p>
+  </footer>
+</body>
+</html>
